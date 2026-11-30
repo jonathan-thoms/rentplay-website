@@ -1,0 +1,564 @@
+/* =========================================================
+   RentPlay Kerala — app.js
+   100% client-side booking calculator. No dependencies.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   CONFIG — single source of truth for all business data
+   --------------------------------------------------------- */
+const CONFIG = {
+  brandName: 'RentPlay Kerala',
+  currency: '₹',
+
+  whatsapp: {
+    number: '917012806955',
+    display: '+91 70128 06955',
+  },
+
+  instagram: {
+    handle: 'rentplay.ps5',
+    profileUrl: 'https://instagram.com/rentplay.ps5',
+    dmUrl: 'https://ig.me/m/rentplay.ps5',
+  },
+
+  // ₹ per extra controller, per day → extraControllers × 50 × days
+  extraControllerRate: 50,
+  maxControllers: 2,
+
+  durations: [
+    { id: '1d', label: '1 Day', sub: '24 Hrs', days: 1 },
+    { id: '3d', label: '3 Days', sub: '72 Hrs', days: 3 },
+    { id: '1w', label: '1 Week', sub: '7 Days', days: 7 },
+  ],
+
+  consoles: [
+    {
+      id: 'standard',
+      tag: 'Console 1',
+      name: 'GTA VI Solo Edition',
+      badge: null,
+      games: ['Grand Theft Auto VI', 'Astro Bot'],
+      shortGames: ['GTA VI', 'Astro Bot'],
+      rates: { '1d': 899, '3d': 2399, '1w': 3999 },
+    },
+    {
+      id: 'pro',
+      tag: 'Console 2',
+      name: 'Ultimate Party Edition',
+      badge: 'Most Popular',
+      games: ['Grand Theft Auto VI', 'Grand Theft Auto V', 'EA Sports FC 27 (FIFA 27)', 'Mortal Kombat', 'Astro Bot'],
+      shortGames: ['GTA VI', 'GTA V', 'EA FC 27 / FIFA 27', 'Mortal Kombat', 'Astro Bot'],
+      rates: { '1d': 1099, '3d': 2999, '1w': 4999 },
+    },
+  ],
+
+  boxContents: [
+    { title: 'PS5 Console', note: 'Cleaned, updated & game-ready' },
+    { title: '1 or 2 DualSense Controllers', note: 'Fully charged at handover' },
+    { title: 'HDMI 2.1 Cable', note: '4K / 120Hz ready' },
+    { title: 'Power Cord', note: 'Plug in and play' },
+    { title: 'USB-C Charging Cable', note: 'Keep your controller topped up' },
+  ],
+
+  faqs: [
+    {
+      q: 'Can I connect to Wi-Fi?',
+      a: 'Yes, you are free to connect to Wi-Fi — just keep our preloaded PSN account signed in.',
+    },
+    {
+      q: 'Can I extend my booking?',
+      a: 'Yes, message us at least 3 hours before your scheduled return time for discounted extension rates.',
+    },
+    {
+      q: 'How does delivery work?',
+      a: 'Doorstep delivery and pickup with quick Govt ID verification at handover.',
+    },
+  ],
+
+  defaults: { console: 'pro', duration: '1d', controllers: 1 },
+  scrollCollapseAt: 40,
+  igRedirectDelayMs: 900,
+};
+
+/* ---------------------------------------------------------
+   State & helpers
+   --------------------------------------------------------- */
+const state = { ...CONFIG.defaults };
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const formatINR = (n) => `${CONFIG.currency}${Number(n).toLocaleString('en-IN')}`;
+const getConsole = (id = state.console) => CONFIG.consoles.find((c) => c.id === id);
+const getDuration = (id = state.duration) => CONFIG.durations.find((d) => d.id === id);
+
+function calcQuote() {
+  const edition = getConsole();
+  const duration = getDuration();
+  const basePrice = edition.rates[duration.id];
+  const extraControllers = Math.max(0, state.controllers - 1);
+  const addOn = extraControllers * CONFIG.extraControllerRate * duration.days;
+  return { edition, duration, basePrice, extraControllers, addOn, total: basePrice + addOn };
+}
+
+const ICONS = {
+  controller:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 6h9a5.5 5.5 0 0 1 5.38 6.6l-.96 4.6A2.85 2.85 0 0 1 16.13 18l-2.05-2.05h-4.16L7.87 18a2.85 2.85 0 0 1-4.79-.8l-.96-4.6A5.5 5.5 0 0 1 7.5 6Zm-.5 3v1.5H5.5v1.5H7v1.5h1.5V12H10v-1.5H8.5V9H7Zm9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>',
+  check:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+};
+
+/* ---------------------------------------------------------
+   Rendering — option cards built from CONFIG
+   --------------------------------------------------------- */
+function renderConsoles() {
+  const wrap = $('#consoleOptions');
+  wrap.innerHTML = CONFIG.consoles
+    .map((c) => {
+      const pills = c.shortGames
+        .map((g, i) => `<span class="pill${i === 0 ? ' pill--hero' : ''}">${g}</span>`)
+        .join('');
+      return `
+      <label class="opt console">
+        ${c.badge ? `<span class="ribbon">${c.badge}</span>` : ''}
+        <input type="radio" name="console" value="${c.id}" ${state.console === c.id ? 'checked' : ''} />
+        <span class="opt__body">
+          <span class="opt__check" aria-hidden="true"></span>
+          <span class="console__tag">${c.tag}</span>
+          <span class="console__name">${c.name}</span>
+          <span class="console__price">From <strong>${formatINR(c.rates['1d'])}</strong> / day</span>
+          <span class="pills">${pills}</span>
+          <span class="console__count">${c.games.length} games preloaded · 1 DualSense included</span>
+        </span>
+      </label>`;
+    })
+    .join('');
+}
+
+function renderDurations() {
+  const edition = getConsole();
+  const dayRate = edition.rates['1d'];
+  $('#durationOptions').innerHTML = CONFIG.durations
+    .map((d) => {
+      const price = edition.rates[d.id];
+      const saving = dayRate * d.days - price;
+      return `
+      <label class="opt dur">
+        <input type="radio" name="duration" value="${d.id}" ${state.duration === d.id ? 'checked' : ''} />
+        <span class="opt__body">
+          <span class="dur__label">${d.label}</span>
+          <span class="dur__sub">${d.sub}</span>
+          <span class="dur__price">${formatINR(price)}</span>
+          <span class="dur__save">${saving > 0 ? `Save ${formatINR(saving)}` : ''}</span>
+        </span>
+      </label>`;
+    })
+    .join('');
+}
+
+function renderControllers() {
+  const { days, label } = getDuration();
+  const options = [];
+  for (let n = 1; n <= CONFIG.maxControllers; n++) {
+    const extra = n - 1;
+    const addOn = extra * CONFIG.extraControllerRate * days;
+    const icons = ICONS.controller.repeat(n);
+    const priceText =
+      extra === 0
+        ? 'Included in your rental'
+        : `+${formatINR(CONFIG.extraControllerRate)}/day · <strong>+${formatINR(addOn)}</strong> for ${label}`;
+    options.push(`
+      <label class="opt ctrl">
+        <input type="radio" name="controllers" value="${n}" ${state.controllers === n ? 'checked' : ''} />
+        <span class="opt__body">
+          <span class="ctrl__icons">${icons}</span>
+          <span>
+            <span class="ctrl__title">${n} DualSense Controller${n > 1 ? 's' : ''}${extra === 0 ? ' (Included)' : ''}</span>
+            <span class="ctrl__price">${priceText}</span>
+          </span>
+          <span class="opt__check" aria-hidden="true"></span>
+        </span>
+      </label>`);
+  }
+  $('#controllerOptions').innerHTML = options.join('');
+}
+
+function renderStatic() {
+  $('#boxList').innerHTML = CONFIG.boxContents
+    .map(
+      (b) => `
+      <li class="box-item">
+        <span class="box-item__icon">${ICONS.check}</span>
+        <span>${b.title}<small>${b.note}</small></span>
+      </li>`
+    )
+    .join('');
+
+  $('#faqList').innerHTML = CONFIG.faqs
+    .map(
+      (f, i) => `
+      <div class="faq__item">
+        <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-a-${i}" id="faq-q-${i}">
+          <span>${f.q}</span><span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a-${i}" role="region" aria-labelledby="faq-q-${i}">
+          <div><p>${f.a}</p></div>
+        </div>
+      </div>`
+    )
+    .join('');
+
+  const minDayRate = Math.min(...CONFIG.consoles.map((c) => c.rates['1d']));
+  $('#heroFrom').textContent = formatINR(minDayRate);
+
+  const waLink = `https://wa.me/${CONFIG.whatsapp.number}`;
+  $('#footerWa').href = waLink;
+  $('#footerWaText').textContent = CONFIG.whatsapp.display;
+  $('#footerIg').href = CONFIG.instagram.profileUrl;
+  $('#footerIgText').textContent = `@${CONFIG.instagram.handle}`;
+  $('#igProfileFallback').href = CONFIG.instagram.profileUrl;
+  $('#year').textContent = new Date().getFullYear();
+}
+
+/* ---------------------------------------------------------
+   Booking form data & message
+   --------------------------------------------------------- */
+const fields = {
+  name: () => $('#fName'),
+  phone: () => $('#fPhone'),
+  location: () => $('#fLocation'),
+  date: () => $('#fDate'),
+};
+
+function formatHandover(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleString('en-IN', {
+    weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
+    hour: 'numeric', minute: '2-digit', hour12: true,
+  });
+}
+
+function getCustomer() {
+  return {
+    name: fields.name().value.trim(),
+    phone: fields.phone().value.replace(/\D/g, ''),
+    location: fields.location().value.trim(),
+    handover: formatHandover(fields.date().value),
+  };
+}
+
+function buildBookingSummary() {
+  const q = calcQuote();
+  const c = getCustomer();
+  const dash = '—';
+  const controllerLine =
+    q.extraControllers > 0
+      ? `${state.controllers} DualSense (+${formatINR(q.addOn)})`
+      : `${state.controllers} DualSense (Included)`;
+
+  return [
+    `🎮 *New PS5 Booking — ${CONFIG.brandName}*`,
+    '',
+    `*Console:* ${q.edition.name}`,
+    `*Games:* ${q.edition.shortGames.join(', ')}`,
+    `*Duration:* ${q.duration.label} (${q.duration.days} day${q.duration.days > 1 ? 's' : ''})`,
+    `*Controllers:* ${controllerLine}`,
+    '',
+    `Base Rental: ${formatINR(q.basePrice)}`,
+    q.extraControllers > 0
+      ? `Extra Controller: ${formatINR(CONFIG.extraControllerRate)} × ${q.duration.days} day${q.duration.days > 1 ? 's' : ''} = ${formatINR(q.addOn)}`
+      : null,
+    `*Total Payable: ${formatINR(q.total)}*`,
+    '',
+    `*Name:* ${c.name || dash}`,
+    `*Phone:* ${c.phone ? `+91 ${c.phone}` : dash}`,
+    `*Location:* ${c.location || dash}`,
+    `*Handover:* ${c.handover || dash}`,
+    '',
+    'Please confirm availability. Thanks!',
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
+}
+
+/* ---------------------------------------------------------
+   Live quote update
+   --------------------------------------------------------- */
+let lastTotal = null;
+
+function updateQuote() {
+  const q = calcQuote();
+  $('#qConsole').textContent = q.edition.name;
+  $('#qDuration').textContent = `${q.duration.label} (${q.duration.sub})`;
+  $('#qBase').textContent = formatINR(q.basePrice);
+  $('#qControllers').textContent =
+    q.extraControllers > 0 ? `${state.controllers} · +${formatINR(q.addOn)}` : `${state.controllers} · Included`;
+
+  const totalEl = $('#qTotal');
+  totalEl.textContent = formatINR(q.total);
+  $('#mbTotal').textContent = formatINR(q.total);
+
+  if (lastTotal !== null && lastTotal !== q.total) {
+    totalEl.classList.remove('bump');
+    void totalEl.offsetWidth; // restart animation
+    totalEl.classList.add('bump');
+  }
+  lastTotal = q.total;
+
+  $('#messagePreview').textContent = buildBookingSummary();
+}
+
+/* ---------------------------------------------------------
+   Validation
+   --------------------------------------------------------- */
+function setError(input, msg) {
+  const err = $(`[data-error-for="${input.id}"]`);
+  if (msg) {
+    input.setAttribute('aria-invalid', 'true');
+    if (err) err.textContent = msg;
+  } else {
+    input.removeAttribute('aria-invalid');
+    if (err) err.textContent = '';
+  }
+}
+
+function validate() {
+  const checks = [
+    [fields.name(), (v) => (v.trim().length >= 2 ? '' : 'Please enter your full name.')],
+    [fields.phone(), (v) => (/^[6-9]\d{9}$/.test(v.replace(/\D/g, '')) ? '' : 'Enter a valid 10-digit Indian mobile number.')],
+    [fields.location(), (v) => (v.trim().length >= 3 ? '' : 'Tell us where to deliver (area / city).')],
+    [
+      fields.date(),
+      (v) => {
+        if (!v) return 'Pick a handover date & time.';
+        const d = new Date(v);
+        if (Number.isNaN(d.getTime())) return 'Pick a valid date & time.';
+        if (d.getTime() < Date.now() - 5 * 60 * 1000) return 'Handover time can’t be in the past.';
+        return '';
+      },
+    ],
+  ];
+
+  let firstInvalid = null;
+  checks.forEach(([input, rule]) => {
+    const msg = rule(input.value);
+    setError(input, msg);
+    if (msg && !firstInvalid) firstInvalid = input;
+  });
+
+  if (firstInvalid) {
+    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => firstInvalid.focus({ preventScroll: true }), 350);
+    showToast('Fill in your delivery details to continue.', 'error');
+    return false;
+  }
+  return true;
+}
+
+/* ---------------------------------------------------------
+   Toast
+   --------------------------------------------------------- */
+let toastTimer;
+function showToast(message, type = 'success', duration = 3200) {
+  const el = $('#toast');
+  el.textContent = message;
+  el.classList.toggle('is-error', type === 'error');
+  el.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('is-visible'), duration);
+}
+
+/* ---------------------------------------------------------
+   Clipboard (with legacy fallback for in-app browsers)
+   --------------------------------------------------------- */
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) { /* fall through */ }
+  }
+  return legacyCopy(text);
+}
+
+/* ---------------------------------------------------------
+   Checkout actions
+   --------------------------------------------------------- */
+// Note: window.open(..., 'noopener') always returns null, so we null the opener manually
+// to be able to detect blocked popups and fall back to in-place navigation.
+function openExternal(url) {
+  const win = window.open(url, '_blank');
+  if (win) {
+    try { win.opener = null; } catch (_) { /* cross-origin, ignore */ }
+  } else {
+    window.location.href = url; // popup blocked / in-app browser
+  }
+}
+
+function bookViaWhatsApp() {
+  if (!validate()) return;
+  const text = buildBookingSummary();
+  const url = `https://wa.me/${CONFIG.whatsapp.number}?text=${encodeURIComponent(text)}`;
+  openExternal(url);
+}
+
+async function bookViaInstagram() {
+  if (!validate()) return;
+  const btn = $('#btnInstagram');
+  btn.disabled = true;
+
+  const text = buildBookingSummary();
+  // Try the synchronous copy first so it stays inside the user gesture
+  // (most reliable inside Instagram's in-app browser), then the async API.
+  let copied = legacyCopy(text);
+  if (!copied) copied = await copyText(text);
+
+  if (copied) {
+    showToast('✅ Booking details copied! Paste in Instagram DM', 'success', 3600);
+  } else {
+    // Clipboard blocked: expose the text so the user can copy it manually.
+    const preview = $('.preview');
+    preview.open = true;
+    preview.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('Couldn’t auto-copy — long-press the message preview to copy it.', 'error', 4500);
+    btn.disabled = false;
+    return;
+  }
+
+  // Short pause so the toast is seen; stays within browsers' user-activation window.
+  setTimeout(() => {
+    openExternal(CONFIG.instagram.dmUrl);
+    btn.disabled = false;
+  }, CONFIG.igRedirectDelayMs);
+}
+
+/* ---------------------------------------------------------
+   Navbar wordmark collapse + mobile bar
+   --------------------------------------------------------- */
+function initScrollEffects() {
+  const nav = $('#navbar');
+  const bar = $('#mobileBar');
+  const book = $('#book');
+  const quote = $('.quote');
+  let ticking = false;
+
+  const update = () => {
+    nav.classList.toggle('is-scrolled', window.scrollY > CONFIG.scrollCollapseAt);
+
+    // Show the mobile total bar while the user is inside the calculator but the quote box isn't visible.
+    const bookRect = book.getBoundingClientRect();
+    const quoteRect = quote.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const inBooking = bookRect.top < vh * 0.6 && bookRect.bottom > vh * 0.4;
+    const quoteVisible = quoteRect.top < vh && quoteRect.bottom > 0;
+    const show = inBooking && !quoteVisible;
+    bar.classList.toggle('is-visible', show);
+    bar.setAttribute('aria-hidden', String(!show));
+    ticking = false;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', update, { passive: true });
+  update();
+}
+
+/* ---------------------------------------------------------
+   Events
+   --------------------------------------------------------- */
+function bindEvents() {
+  const form = $('#bookingForm');
+
+  form.addEventListener('change', (e) => {
+    const { name, value } = e.target;
+    if (name === 'console') {
+      state.console = value;
+      renderDurations();
+    } else if (name === 'duration') {
+      state.duration = value;
+      renderControllers();
+    } else if (name === 'controllers') {
+      state.controllers = Number(value);
+    }
+    updateQuote();
+  });
+
+  form.addEventListener('input', (e) => {
+    if (e.target.id === 'fPhone') {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+    }
+    if (e.target.hasAttribute('aria-invalid')) setError(e.target, '');
+    updateQuote();
+  });
+
+  form.addEventListener('submit', (e) => e.preventDefault());
+
+  $('#btnWhatsApp').addEventListener('click', bookViaWhatsApp);
+  $('#btnInstagram').addEventListener('click', bookViaInstagram);
+
+  $('#faqList').addEventListener('click', (e) => {
+    const btn = e.target.closest('.faq__q');
+    if (!btn) return;
+    const item = btn.parentElement;
+    const open = !item.classList.contains('is-open');
+    item.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  });
+
+  // Smooth scroll for in-page CTAs (works even where CSS smooth-scroll is unsupported)
+  $$('[data-scroll]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const navH = $('#navbar').offsetHeight;
+      const y = target.getBoundingClientRect().top + window.scrollY - navH - 12;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+}
+
+function setMinHandover() {
+  const input = fields.date();
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  input.min = now.toISOString().slice(0, 16);
+}
+
+/* ---------------------------------------------------------
+   Init
+   --------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', () => {
+  renderStatic();
+  renderConsoles();
+  renderDurations();
+  renderControllers();
+  setMinHandover();
+  bindEvents();
+  updateQuote();
+  initScrollEffects();
+});

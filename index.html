@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0D12" />
+  <title>RentPlay Kerala — Rent a PS5 with GTA VI, Delivered Across Kerala</title>
+  <meta name="description" content="Rent a PS5 preloaded with GTA VI in Kerala. Choose the GTA VI Solo console or the 5-game Ultimate Party PS5. Doorstep delivery, book on WhatsApp or Instagram in 30 seconds." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          colors: { ink: '#0B0D12', card: '#141822', psblue: '#0070D1', cyan: '#00D4FF' },
+          fontFamily: { display: ['"Space Grotesk"', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#book">Skip to booking</a>
+
+  <!-- A. Sticky Top Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="wordmark" aria-label="RentPlay Kerala — back to top">
+        <span class="wm-r">R</span><span class="wm-fold" aria-hidden="true">ent</span><span class="wm-p">P</span><span class="wm-fold" aria-hidden="true">lay</span>
+      </a>
+      <a href="#book" class="btn btn--nav" data-scroll>Book Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- B. Hero -->
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__shapes" aria-hidden="true">
+        <span class="shape shape--tri"></span>
+        <span class="shape shape--circle"></span>
+        <span class="shape shape--cross"></span>
+        <span class="shape shape--square"></span>
+      </div>
+      <div class="container hero__content">
+        <p class="eyebrow">PS5 Rentals · Kerala</p>
+        <h1 class="hero__title">Play GTA VI on PS5. <span class="text-gradient">Delivered to Your Door.</span></h1>
+        <p class="hero__sub">Choose between our GTA VI Solo console or the 5-Game Ultimate Party PS5 (with EA FC 27 &amp; Mortal Kombat). Delivered across Kerala.</p>
+        <ul class="badges" aria-label="Highlights">
+          <li class="badge"><span class="badge__dot"></span>GTA VI Preloaded</li>
+          <li class="badge"><span class="badge__dot"></span>2 Console Editions</li>
+          <li class="badge"><span class="badge__dot"></span>Wi-Fi Ready</li>
+        </ul>
+        <div class="hero__ctas">
+          <a href="#book" class="btn btn--primary btn--lg" data-scroll>Check Price &amp; Book</a>
+          <p class="hero__from">From <strong id="heroFrom">₹899</strong> / day</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Booking Calculator -->
+    <section class="section" id="book" aria-labelledby="bookTitle">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Book in 30 seconds</p>
+          <h2 class="section__title" id="bookTitle">Build Your Rental</h2>
+        </header>
+
+        <form id="bookingForm" class="booking" novalidate>
+          <!-- Step 1 -->
+          <fieldset class="step">
+            <legend class="step__legend"><span class="step__num">1</span>Choose Your PS5 Console &amp; Games</legend>
+            <div class="grid-consoles" id="consoleOptions" role="radiogroup" aria-label="Console edition"></div>
+          </fieldset>
+
+          <!-- Step 2 -->
+          <fieldset class="step">
+            <legend class="step__legend"><span class="step__num">2</span>Select Rental Duration</legend>
+            <div class="grid-3" id="durationOptions" role="radiogroup" aria-label="Rental duration"></div>
+          </fieldset>
+
+          <!-- Step 3 -->
+          <fieldset class="step">
+            <legend class="step__legend"><span class="step__num">3</span>Controllers</legend>
+            <div class="grid-2" id="controllerOptions" role="radiogroup" aria-label="Number of controllers"></div>
+          </fieldset>
+
+          <!-- Step 4 -->
+          <fieldset class="step">
+            <legend class="step__legend"><span class="step__num">4</span>Delivery Details</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="fName">Full Name</label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Arjun Menon" required />
+                <p class="field__error" data-error-for="fName"></p>
+              </div>
+              <div class="field">
+                <label for="fPhone">Phone Number</label>
+                <div class="input-prefix">
+                  <span>+91</span>
+                  <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile" required />
+                </div>
+                <p class="field__error" data-error-for="fPhone"></p>
+              </div>
+              <div class="field">
+                <label for="fLocation">Delivery Location / City</label>
+                <input id="fLocation" name="location" type="text" autocomplete="address-level2" placeholder="e.g. Kakkanad, Kochi" required />
+                <p class="field__error" data-error-for="fLocation"></p>
+              </div>
+              <div class="field">
+                <label for="fDate">Handover Date &amp; Time</label>
+                <input id="fDate" name="handover" type="datetime-local" required />
+                <p class="field__error" data-error-for="fDate"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Live Quote -->
+          <aside class="quote" aria-live="polite" aria-labelledby="quoteTitle">
+            <h3 class="quote__title" id="quoteTitle">Live Quote</h3>
+            <dl class="quote__rows">
+              <div class="quote__row"><dt>Console</dt><dd id="qConsole">—</dd></div>
+              <div class="quote__row"><dt>Duration</dt><dd id="qDuration">—</dd></div>
+              <div class="quote__row"><dt>Base rental</dt><dd id="qBase">—</dd></div>
+              <div class="quote__row"><dt>Controllers</dt><dd id="qControllers">—</dd></div>
+            </dl>
+            <div class="quote__total">
+              <span>Total Payable</span>
+              <strong id="qTotal">—</strong>
+            </div>
+
+            <details class="preview">
+              <summary>Preview booking message</summary>
+              <pre id="messagePreview"></pre>
+            </details>
+
+            <div class="checkout">
+              <button type="button" class="btn btn--wa btn--lg btn--block" id="btnWhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.11-2.82 0-1.35.7-2.01.96-2.28.24-.27.53-.34.71-.34l.51.01c.16 0 .38-.06.6.46.23.54.77 1.87.84 2.01.07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.13.43.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.88.27.13.45.2.51.31.07.11.07.65-.17 1.32Z"/></svg>
+                Book via WhatsApp
+              </button>
+              <button type="button" class="btn btn--ig btn--lg btn--block" id="btnInstagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path fill="currentColor" d="M12 2.2c3.2 0 3.58 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.2 15.58 2.2 15.2 2.2 12s0-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.2 8.8 2.2 12 2.2Zm0 4.66a5.14 5.14 0 1 0 0 10.28 5.14 5.14 0 0 0 0-10.28Zm0 8.47a3.33 3.33 0 1 1 0-6.66 3.33 3.33 0 0 1 0 6.66Zm5.34-9.87a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>
+                Book via Instagram DM
+              </button>
+              <p class="checkout__note">Instagram DM copies your booking details first — just paste and send. DM not opening? <a id="igProfileFallback" href="https://instagram.com/rentplay.ps5" target="_blank" rel="noopener">Open our profile</a>.</p>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- D. What's Included & FAQ -->
+    <section class="section section--alt" id="included" aria-labelledby="incTitle">
+      <div class="container two-col">
+        <div>
+          <header class="section__head section__head--left">
+            <p class="eyebrow">In the box</p>
+            <h2 class="section__title" id="incTitle">What's Included</h2>
+          </header>
+          <ul class="box-list" id="boxList"></ul>
+        </div>
+        <div>
+          <header class="section__head section__head--left">
+            <p class="eyebrow">Rental rules</p>
+            <h2 class="section__title">Quick Answers</h2>
+          </header>
+          <div class="faq" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- E. Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__mark"><span class="wm-r">R</span><span class="wm-p">P</span></span>
+        <div>
+          <p class="footer__name">RentPlay Kerala</p>
+          <p class="footer__tag">PS5 rentals, delivered across Kerala.</p>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a class="footer__link" id="footerWa" href="#" target="_blank" rel="noopener">WhatsApp · <span id="footerWaText">+91 70128 06955</span></a>
+        <a class="footer__link" id="footerIg" href="#" target="_blank" rel="noopener">Instagram · <span id="footerIgText">@rentplay.ps5</span></a>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> RentPlay Kerala. PlayStation and PS5 are trademarks of Sony Interactive Entertainment. Not affiliated with Sony.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky price bar -->
+  <div class="mobile-bar" id="mobileBar" aria-hidden="true">
+    <div>
+      <span class="mobile-bar__label">Total</span>
+      <strong class="mobile-bar__total" id="mbTotal">—</strong>
+    </div>
+    <a href="#quoteTitle" class="btn btn--primary" data-scroll>Review &amp; Book</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="assertive"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

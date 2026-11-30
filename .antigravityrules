@@ -1,0 +1,21 @@
+# Project Rules: RentPlay Kerala Web App
+
+## Tech Stack & Architecture
+- Build a zero-dependency, ultra-fast static web app using semantic **HTML5**, **Tailwind CSS** (CDN), and **Vanilla JavaScript (ES6+)**.
+- All console selection, duration tiers, extra controller math (`₹50 * days`), and booking message generation must run 100% client-side.
+- Optimize primarily for **mobile viewports (360px–430px)** for Instagram's in-app browser, scaling cleanly to desktop.
+
+## Visual & Brand Identity
+- **Aesthetic:** Sleek PlayStation dark mode (`#0B0D12` background, `#141822` elevated cards) with PlayStation Blue (`#0070D1`) and Neon Cyan (`#00D4FF`) accents.
+- **Typography:** `Space Grotesk` or `Montserrat` for bold uppercase headings; `Inter` for body text and pricing tables.
+- **Copywriting:** Direct, punchy, and tailored to Kerala gamers. No placeholder text.
+
+## Logo & Header Behavior (Pure Typographic Wordmark — Zero Image Assets)
+- Do NOT use any image files (`<img>` or external logo assets) anywhere in the project.
+- Render a pure HTML/CSS typographic wordmark in the sticky navbar:
+  - At the top of the page (`window.scrollY <= 40`), display the full wordmark: **RentPlay** (with **R** in crisp white `#FFFFFF` and **P** in electric PlayStation Blue `#0070D1` / Cyan `#00D4FF` accent).
+  - When scrolled down (`window.scrollY > 40`), smoothly collapse the middle letters (`ent` and `lay`) via CSS `max-width` and `opacity` transitions so **R** and **P** slide together into a tight **RP** monogram.
+
+## Code Quality & Configuration
+- Keep all console editions, game lists, duration rates, extra controller rate (`50`), WhatsApp number (`917012806955`), and Instagram handle (`rentplay.ps5`) in a single `CONFIG` object at the top of `app.js`.
+- Ensure all buttons and selection cards have mobile-friendly tap targets (`min-height: 44px`).
