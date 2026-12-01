@@ -6,12 +6,18 @@
 - Optimize primarily for **mobile viewports (360px–430px)** for Instagram's in-app browser, scaling cleanly to desktop.
 
 ## Visual & Brand Identity
-- **Aesthetic:** Sleek PlayStation dark mode (`#0B0D12` background, `#141822` elevated cards) with PlayStation Blue (`#0070D1`) and Neon Cyan (`#00D4FF`) accents.
-- **Typography:** `Space Grotesk` or `Montserrat` for bold uppercase headings; `Inter` for body text and pricing tables.
+- **Aesthetic:** "Vice City × Kerala" — dark ink base (`#0B0D12`) with a GTA VI–style sunset palette (dusk `#4C5FCA`, orchid `#813DBB`, flamingo `#CC46A0`, coral `#F76685`, amber `#FFA948`), cream paper (`#F6EEDF`) surfaces, and PlayStation Blue (`#0070D1`) kept for the wordmark **P**.
+- **UI style:** Hard-edged / neo-brutalist — square corners (0px radius), 2px borders, hard offset shadows with zero blur, no pill tags, no soft glow blobs. Receipt-style quote, numbered tracklists for games, GTA "wanted level" stars for booking progress.
+- **Typography:** `Anton` for bold uppercase display headings, `JetBrains Mono` for prices/labels/receipt, `Inter` for body text.
 - **Copywriting:** Direct, punchy, and tailored to Kerala gamers. No placeholder text.
 
-## Logo & Header Behavior (Pure Typographic Wordmark — Zero Image Assets)
-- Do NOT use any image files (`<img>` or external logo assets) anywhere in the project.
+## Artwork & Media
+- Use only **original** comic-book / loading-screen style illustrations stored locally in `assets/img/` as optimised **WebP** (≤ 160 KB each; provide an 800px variant for large key art).
+- Never use Rockstar/Sony/EA artwork, screenshots, characters, logos, or the Pricedown font. Game titles may appear as plain text only.
+- Decorative graphics (grain, halftone, sunset, palms, PlayStation shapes) must be pure CSS or inline SVG.
+
+## Logo & Header Behavior (Pure Typographic Wordmark — No Logo Image)
+- Do NOT use an image file for the logo.
 - Render a pure HTML/CSS typographic wordmark in the sticky navbar:
   - At the top of the page (`window.scrollY <= 40`), display the full wordmark: **RentPlay** (with **R** in crisp white `#FFFFFF` and **P** in electric PlayStation Blue `#0070D1` / Cyan `#00D4FF` accent).
   - When scrolled down (`window.scrollY > 40`), smoothly collapse the middle letters (`ent` and `lay`) via CSS `max-width` and `opacity` transitions so **R** and **P** slide together into a tight **RP** monogram.

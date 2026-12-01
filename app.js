@@ -39,6 +39,7 @@ const CONFIG = {
       badge: null,
       games: ['Grand Theft Auto VI', 'Astro Bot'],
       shortGames: ['GTA VI', 'Astro Bot'],
+      art: 'assets/img/key-solo-800.webp',
       rates: { '1d': 899, '3d': 2399, '1w': 3999 },
     },
     {
@@ -48,6 +49,7 @@ const CONFIG = {
       badge: 'Most Popular',
       games: ['Grand Theft Auto VI', 'Grand Theft Auto V', 'EA Sports FC 27 (FIFA 27)', 'Mortal Kombat', 'Astro Bot'],
       shortGames: ['GTA VI', 'GTA V', 'EA FC 27 / FIFA 27', 'Mortal Kombat', 'Astro Bot'],
+      art: 'assets/img/key-party-800.webp',
       rates: { '1d': 1099, '3d': 2999, '1w': 4999 },
     },
   ],
@@ -78,6 +80,17 @@ const CONFIG = {
   defaults: { console: 'pro', duration: '1d', controllers: 1 },
   scrollCollapseAt: 40,
   igRedirectDelayMs: 900,
+
+  // Hero comic-panel carousel: images rotate through the 4 panels.
+  heroPool: [
+    'assets/img/panel-auto.webp',
+    'assets/img/panel-delivery.webp',
+    'assets/img/panel-fishingnets.webp',
+    'assets/img/panel-backwaters.webp',
+    'assets/img/key-solo-800.webp',
+    'assets/img/key-party-800.webp',
+  ],
+  heroSwapMs: 3200,
 };
 
 /* ---------------------------------------------------------
@@ -112,27 +125,37 @@ const ICONS = {
    Rendering — option cards built from CONFIG
    --------------------------------------------------------- */
 function renderConsoles() {
-  const wrap = $('#consoleOptions');
-  wrap.innerHTML = CONFIG.consoles
-    .map((c) => {
-      const pills = c.shortGames
-        .map((g, i) => `<span class="pill${i === 0 ? ' pill--hero' : ''}">${g}</span>`)
-        .join('');
-      return `
-      <label class="opt console">
-        ${c.badge ? `<span class="ribbon">${c.badge}</span>` : ''}
+  $('#consoleOptions').innerHTML = CONFIG.consoles
+    .map(
+      (c) => `
+      <label class="opt tile">
+        ${c.badge ? `<span class="stamp">${c.badge}</span>` : ''}
         <input type="radio" name="console" value="${c.id}" ${state.console === c.id ? 'checked' : ''} />
         <span class="opt__body">
-          <span class="opt__check" aria-hidden="true"></span>
-          <span class="console__tag">${c.tag}</span>
-          <span class="console__name">${c.name}</span>
-          <span class="console__price">From <strong>${formatINR(c.rates['1d'])}</strong> / day</span>
-          <span class="pills">${pills}</span>
-          <span class="console__count">${c.games.length} games preloaded · 1 DualSense included</span>
+          <span class="tile__art">
+            <span class="tile__selected">✕ SELECTED</span>
+            <img src="${c.art}" alt="" loading="lazy" width="800" height="447" />
+          </span>
+          <span class="tile__text">
+            <span class="tile__tag">${c.tag} · ${c.games.length} games</span>
+            <span class="tile__name">${c.name}</span>
+            <span class="tile__price">from <strong>${formatINR(c.rates['1d'])}</strong>/day</span>
+          </span>
         </span>
-      </label>`;
-    })
+      </label>`
+    )
     .join('');
+}
+
+function renderEditionDetail() {
+  const c = getConsole();
+  const tracks = c.games
+    .map((g, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${g}</li>`)
+    .join('');
+  $('#editionDetail').innerHTML = `
+    <div class="caseback__head"><span>${c.name}</span><span>Preloaded · ${c.games.length}</span></div>
+    <ol class="tracklist">${tracks}</ol>
+    <p class="caseback__foot">+ 1 DualSense controller included</p>`;
 }
 
 function renderDurations() {
@@ -143,13 +166,13 @@ function renderDurations() {
       const price = edition.rates[d.id];
       const saving = dayRate * d.days - price;
       return `
-      <label class="opt dur">
+      <label class="opt seg">
         <input type="radio" name="duration" value="${d.id}" ${state.duration === d.id ? 'checked' : ''} />
         <span class="opt__body">
-          <span class="dur__label">${d.label}</span>
-          <span class="dur__sub">${d.sub}</span>
-          <span class="dur__price">${formatINR(price)}</span>
-          <span class="dur__save">${saving > 0 ? `Save ${formatINR(saving)}` : ''}</span>
+          <span class="seg__label">${d.label}</span>
+          <span class="seg__sub">${d.sub}</span>
+          <span class="seg__price">${formatINR(price)}</span>
+          <span class="seg__save">${saving > 0 ? `Save ${formatINR(saving)}` : ''}</span>
         </span>
       </label>`;
     })
@@ -162,7 +185,6 @@ function renderControllers() {
   for (let n = 1; n <= CONFIG.maxControllers; n++) {
     const extra = n - 1;
     const addOn = extra * CONFIG.extraControllerRate * days;
-    const icons = ICONS.controller.repeat(n);
     const priceText =
       extra === 0
         ? 'Included in your rental'
@@ -171,12 +193,12 @@ function renderControllers() {
       <label class="opt ctrl">
         <input type="radio" name="controllers" value="${n}" ${state.controllers === n ? 'checked' : ''} />
         <span class="opt__body">
-          <span class="ctrl__icons">${icons}</span>
+          <span class="ctrl__icons">${ICONS.controller.repeat(n)}</span>
           <span>
-            <span class="ctrl__title">${n} DualSense Controller${n > 1 ? 's' : ''}${extra === 0 ? ' (Included)' : ''}</span>
+            <span class="ctrl__title">${n} DualSense${n > 1 ? 's' : ''}${extra === 0 ? ' (Included)' : ''}</span>
             <span class="ctrl__price">${priceText}</span>
           </span>
-          <span class="opt__check" aria-hidden="true"></span>
+          <span class="ctrl__box" aria-hidden="true"></span>
         </span>
       </label>`);
   }
@@ -188,8 +210,7 @@ function renderStatic() {
     .map(
       (b) => `
       <li class="box-item">
-        <span class="box-item__icon">${ICONS.check}</span>
-        <span>${b.title}<small>${b.note}</small></span>
+        <span><span class="box-item__title">${b.title}</span><span class="box-item__note">${b.note}</span></span>
       </li>`
     )
     .join('');
@@ -308,6 +329,21 @@ function updateQuote() {
   lastTotal = q.total;
 
   $('#messagePreview').textContent = buildBookingSummary();
+  updateStage();
+  updateWantedLevel();
+}
+
+/* PS5-dashboard style: the booking backdrop swaps to the selected edition's art */
+function updateStage() {
+  $$('.stage__img').forEach((img) => img.classList.toggle('is-active', img.dataset.console === state.console));
+}
+
+/* GTA-style "wanted level": one star per completed step */
+const touched = new Set();
+function updateWantedLevel() {
+  const detailsDone = getFieldChecks().every(([input, rule]) => !rule(input.value));
+  const lit = { 1: touched.has('console'), 2: touched.has('duration'), 3: touched.has('controllers'), 4: detailsDone };
+  $$('#wantedStars .star').forEach((star) => star.classList.toggle('is-lit', Boolean(lit[star.dataset.step])));
 }
 
 /* ---------------------------------------------------------
@@ -324,8 +360,8 @@ function setError(input, msg) {
   }
 }
 
-function validate() {
-  const checks = [
+function getFieldChecks() {
+  return [
     [fields.name(), (v) => (v.trim().length >= 2 ? '' : 'Please enter your full name.')],
     [fields.phone(), (v) => (/^[6-9]\d{9}$/.test(v.replace(/\D/g, '')) ? '' : 'Enter a valid 10-digit Indian mobile number.')],
     [fields.location(), (v) => (v.trim().length >= 3 ? '' : 'Tell us where to deliver (area / city).')],
@@ -340,7 +376,10 @@ function validate() {
       },
     ],
   ];
+}
 
+function validate() {
+  const checks = getFieldChecks();
   let firstInvalid = null;
   checks.forEach(([input, rule]) => {
     const msg = rule(input.value);
@@ -351,19 +390,20 @@ function validate() {
   if (firstInvalid) {
     firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => firstInvalid.focus({ preventScroll: true }), 350);
-    showToast('Fill in your delivery details to continue.', 'error');
+    showToast('Hold up', 'Fill in your delivery details to continue.', 'error');
     return false;
   }
   return true;
 }
 
 /* ---------------------------------------------------------
-   Toast
+   Mission banner (toast)
    --------------------------------------------------------- */
 let toastTimer;
-function showToast(message, type = 'success', duration = 3200) {
+function showToast(title, message, type = 'success', duration = 3200) {
   const el = $('#toast');
-  el.textContent = message;
+  $('#toastTitle').textContent = title;
+  $('#toastMsg').textContent = message;
   el.classList.toggle('is-error', type === 'error');
   el.classList.add('is-visible');
   clearTimeout(toastTimer);
@@ -415,6 +455,7 @@ function bookViaWhatsApp() {
   if (!validate()) return;
   const text = buildBookingSummary();
   const url = `https://wa.me/${CONFIG.whatsapp.number}?text=${encodeURIComponent(text)}`;
+  showToast('Mission Started', 'Opening WhatsApp with your booking…', 'success', 2400);
   openExternal(url);
 }
 
@@ -430,13 +471,13 @@ async function bookViaInstagram() {
   if (!copied) copied = await copyText(text);
 
   if (copied) {
-    showToast('✅ Booking details copied! Paste in Instagram DM', 'success', 3600);
+    showToast('Mission Passed', 'Booking details copied! Paste in Instagram DM', 'success', 3600);
   } else {
     // Clipboard blocked: expose the text so the user can copy it manually.
     const preview = $('.preview');
     preview.open = true;
     preview.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    showToast('Couldn’t auto-copy — long-press the message preview to copy it.', 'error', 4500);
+    showToast('Copy blocked', 'Long-press the message preview to copy it.', 'error', 4500);
     btn.disabled = false;
     return;
   }
@@ -459,8 +500,6 @@ function initScrollEffects() {
   let ticking = false;
 
   const update = () => {
-    nav.classList.toggle('is-scrolled', window.scrollY > CONFIG.scrollCollapseAt);
-
     // Show the mobile total bar while the user is inside the calculator but the quote box isn't visible.
     const bookRect = book.getBoundingClientRect();
     const quoteRect = quote.getBoundingClientRect();
@@ -473,9 +512,12 @@ function initScrollEffects() {
     ticking = false;
   };
 
+  const updateNav = () => nav.classList.toggle('is-scrolled', window.scrollY > CONFIG.scrollCollapseAt);
+
   window.addEventListener(
     'scroll',
     () => {
+      updateNav(); // cheap class toggle — run immediately so the wordmark reacts without frame lag
       if (!ticking) {
         window.requestAnimationFrame(update);
         ticking = true;
@@ -484,6 +526,7 @@ function initScrollEffects() {
     { passive: true }
   );
   window.addEventListener('resize', update, { passive: true });
+  updateNav();
   update();
 }
 
@@ -497,12 +540,16 @@ function bindEvents() {
     const { name, value } = e.target;
     if (name === 'console') {
       state.console = value;
+      touched.add('console');
       renderDurations();
+      renderEditionDetail();
     } else if (name === 'duration') {
       state.duration = value;
+      touched.add('duration');
       renderControllers();
     } else if (name === 'controllers') {
       state.controllers = Number(value);
+      touched.add('controllers');
     }
     updateQuote();
   });
@@ -550,15 +597,55 @@ function setMinHandover() {
 }
 
 /* ---------------------------------------------------------
+   Hero comic-panel carousel (GTA loading-screen style)
+   --------------------------------------------------------- */
+function initHeroCarousel() {
+  const panels = $$('#collage .panel');
+  const pool = CONFIG.heroPool;
+  if (!panels.length || pool.length <= panels.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const showing = panels.map((p) => $('.panel__layer.is-active', p).getAttribute('src'));
+  let turn = 0;
+  let visible = true;
+
+  const swap = () => {
+    if (!visible || document.hidden) return;
+    const i = turn % panels.length;
+    turn += 1;
+    const candidates = pool.filter((src) => !showing.includes(src));
+    const next = candidates[Math.floor(Math.random() * candidates.length)];
+    const panel = panels[i];
+    const current = $('.panel__layer.is-active', panel);
+    const incoming = $('.panel__layer:not(.is-active)', panel);
+    const reveal = () => {
+      incoming.classList.add('is-active');
+      current.classList.remove('is-active');
+      showing[i] = next;
+    };
+    incoming.onload = reveal;
+    incoming.src = next;
+    if (incoming.complete && incoming.naturalWidth) { incoming.onload = null; reveal(); }
+  };
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe($('#collage'));
+  }
+  setInterval(swap, CONFIG.heroSwapMs);
+}
+
+/* ---------------------------------------------------------
    Init
    --------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
   renderStatic();
   renderConsoles();
+  renderEditionDetail();
   renderDurations();
   renderControllers();
   setMinHandover();
   bindEvents();
   updateQuote();
   initScrollEffects();
+  initHeroCarousel();
 });

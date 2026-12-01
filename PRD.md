@@ -1,7 +1,7 @@
 # Product Requirements Document: RentPlay Kerala Booking Website
 
 ## 1. Overview
-Mobile-first single-page booking web app for **RentPlay Kerala**, a PlayStation 5 rental service in Kerala. Built to convert Instagram profile and ad traffic into structured **WhatsApp** or **Instagram DM** booking requests in under 30 seconds, using zero external image assets.
+Mobile-first single-page booking web app for **RentPlay Kerala**, a PlayStation 5 rental service in Kerala. Built to convert Instagram profile and ad traffic into structured **WhatsApp** or **Instagram DM** booking requests in under 30 seconds. Visual identity: "Vice City × Kerala" — original comic-panel artwork of Kerala scenes, a hero panel carousel, and a booking backdrop that swaps to the selected console edition's art.
 
 ## 2. Business Configuration (`CONFIG` in `app.js`)
 - **Brand Name:** RentPlay Kerala
