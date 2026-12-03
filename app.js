@@ -57,14 +57,14 @@ const CONFIG = {
   gameCatalog: {
     'Grand Theft Auto VI': {
       meta: 'Open World · Headliner',
-      art: 'assets/img/gta6banner.jpg',
-      pos: '70% 24%',
+      art: 'assets/img/gta6banner.jpeg',
+      pos: '54% 66%',
       featured: true,
     },
     'Grand Theft Auto V': {
       meta: 'Open World · Story + Freeroam',
-      art: 'assets/img/gta5banner.webp',
-      pos: '60% 8%',
+      art: 'assets/img/gta5banner.jpeg',
+      pos: '50% 66%',
     },
     'EA Sports FC 27 (FIFA 27)': {
       meta: '2P Couch Versus · Football',
