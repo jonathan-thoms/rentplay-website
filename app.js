@@ -54,6 +54,30 @@ const CONFIG = {
     },
   ],
 
+  gameCatalog: {
+    'Grand Theft Auto VI': {
+      meta: 'Open World · Headliner',
+      art: 'assets/img/game-gta6.webp',
+      featured: true,
+    },
+    'Grand Theft Auto V': {
+      meta: 'Open World · Story + Freeroam',
+      art: 'assets/img/game-gta5.webp',
+    },
+    'EA Sports FC 27 (FIFA 27)': {
+      meta: '2P Couch Versus · Football',
+      art: 'assets/img/game-fc27.webp',
+    },
+    'Mortal Kombat': {
+      meta: '2P Local Versus · Fighting',
+      art: 'assets/img/game-mk.webp',
+    },
+    'Astro Bot': {
+      meta: '3D Platformer · DualSense Showcase',
+      art: 'assets/img/game-astro.webp',
+    },
+  },
+
   boxContents: [
     { title: 'PS5 Console', note: 'Cleaned, updated & game-ready' },
     { title: '1 or 2 DualSense Controllers', note: 'Fully charged at handover' },
@@ -150,7 +174,19 @@ function renderConsoles() {
 function renderEditionDetail() {
   const c = getConsole();
   const tracks = c.games
-    .map((g, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${g}</li>`)
+    .map((g, i) => {
+      const info = CONFIG.gameCatalog[g] || {};
+      const num = String(i + 1).padStart(2, '0');
+      return `
+      <li class="game-tab${info.featured ? ' game-tab--featured' : ''}">
+        ${info.art ? `<img class="game-tab__bg" src="${info.art}" alt="" loading="lazy" width="760" height="240" />` : ''}
+        <span class="game-tab__num" aria-hidden="true">${num}</span>
+        <span class="game-tab__info">
+          <span class="game-tab__title">${g}</span>
+          ${info.meta ? `<span class="game-tab__meta">${info.meta}</span>` : ''}
+        </span>
+      </li>`;
+    })
     .join('');
   $('#editionDetail').innerHTML = `
     <div class="caseback__head"><span>${c.name}</span><span>Preloaded · ${c.games.length}</span></div>
