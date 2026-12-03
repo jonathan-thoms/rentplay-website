@@ -6,7 +6,7 @@
 - Optimize primarily for **mobile viewports (360px–430px)** for Instagram's in-app browser, scaling cleanly to desktop.
 
 ## Visual & Brand Identity
-- **Aesthetic:** "Vice City × Kerala" — dark ink base (`#0B0D12`) with a GTA VI–style sunset palette (dusk `#4C5FCA`, orchid `#813DBB`, flamingo `#CC46A0`, coral `#F76685`, amber `#FFA948`), cream paper (`#F6EEDF`) surfaces, and PlayStation Blue (`#0070D1`) kept for the wordmark **P**.
+- **Aesthetic:** "Vice City × Kerala" — dark ink base (`#0B0D12`) with a GTA VI–style sunset palette (dusk `#4C5FCA`, orchid `#813DBB`, flamingo `#CC46A0`, coral `#F76685`, amber `#FFA948`), cream paper (`#F6EEDF`) surfaces, and a wordmark using warm cream paper (`#F6EEDF`) with a sunset amber-to-coral (`#FFA948` → `#F76685`) gradient **P**.
 - **UI style:** Hard-edged / neo-brutalist — square corners (0px radius), 2px borders, hard offset shadows with zero blur, no pill tags, no soft glow blobs. Receipt-style quote, numbered tracklists for games, GTA "wanted level" stars for booking progress.
 - **Typography:** `Anton` for bold uppercase display headings, `JetBrains Mono` for prices/labels/receipt, `Inter` for body text.
 - **Copywriting:** Direct, punchy, and tailored to Kerala gamers. No placeholder text.
@@ -19,7 +19,7 @@
 ## Logo & Header Behavior (Pure Typographic Wordmark — No Logo Image)
 - Do NOT use an image file for the logo.
 - Render a pure HTML/CSS typographic wordmark in the sticky navbar:
-  - At the top of the page (`window.scrollY <= 40`), display the full wordmark: **RentPlay** (with **R** in crisp white `#FFFFFF` and **P** in electric PlayStation Blue `#0070D1` / Cyan `#00D4FF` accent).
+  - At the top of the page (`window.scrollY <= 40`), display the full wordmark: **RentPlay** (with **R** in warm paper cream `#F6EEDF` and **P** in a sunset amber-to-coral gradient `#FFA948` → `#F76685`).
   - When scrolled down (`window.scrollY > 40`), smoothly collapse the middle letters (`ent` and `lay`) via CSS `max-width` and `opacity` transitions so **R** and **P** slide together into a tight **RP** monogram.
 
 ## Code Quality & Configuration

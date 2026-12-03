@@ -122,8 +122,16 @@ img { display: block; max-width: 100%; }
   text-decoration: none; color: var(--paper);
   white-space: nowrap;
 }
-.wm-r { color: #FFFFFF; }
-.wm-p { color: var(--blue); }
+.wm-r { color: var(--paper); }
+.wm-p {
+  display: inline-block;
+  padding-right: .03em;
+  color: var(--amber);
+  background: linear-gradient(180deg, var(--amber) 10%, var(--tangerine) 52%, var(--coral) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 .wm-fold {
   display: inline-block;
   overflow: hidden;
@@ -136,6 +144,7 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Ticker ---------- */
 .ticker {
+  display: flex;
   overflow: hidden;
   background: var(--sunset);
   color: var(--black);
@@ -143,14 +152,23 @@ img { display: block; max-width: 100%; }
   font-family: var(--font-mono); font-weight: 800; font-size: 12px;
   letter-spacing: .12em; text-transform: uppercase;
 }
-.ticker__track {
-  display: flex; width: max-content; align-items: center; gap: 18px;
-  padding: 8px 0;
-  animation: ticker 26s linear infinite;
+.ticker__group {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 8px 10px;
+  animation: ticker 45s linear infinite;
+  will-change: transform;
 }
-.ticker__track span { white-space: nowrap; }
-.ticker__track i { font-style: normal; opacity: .7; }
-@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker__group span { white-space: nowrap; }
+.ticker__group i { font-style: normal; opacity: .7; }
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
 
 /* ---------- Hero ---------- */
 .hero { padding: 22px 0 56px; overflow: hidden; }
