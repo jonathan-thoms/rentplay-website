@@ -64,12 +64,12 @@ const CONFIG = {
     'Grand Theft Auto V': {
       meta: 'Open World · Story + Freeroam',
       art: 'assets/img/gta5banner.webp',
-      pos: '62% 18%',
+      pos: '60% 8%',
     },
     'EA Sports FC 27 (FIFA 27)': {
       meta: '2P Couch Versus · Football',
       art: 'assets/img/fc27banner.jpg',
-      pos: '50% 16%',
+      pos: '50% 50%',
     },
     'Mortal Kombat': {
       meta: '2P Local Versus · Fighting',
@@ -79,7 +79,7 @@ const CONFIG = {
     'Astro Bot': {
       meta: '3D Platformer · DualSense Showcase',
       art: 'assets/img/astrobotbanner.jpg',
-      pos: '62% 28%',
+      pos: '58% 20%',
     },
   },
 
