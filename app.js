@@ -57,24 +57,29 @@ const CONFIG = {
   gameCatalog: {
     'Grand Theft Auto VI': {
       meta: 'Open World · Headliner',
-      art: 'assets/img/game-gta6.webp',
+      art: 'assets/img/gta6banner.jpg',
+      pos: '70% 24%',
       featured: true,
     },
     'Grand Theft Auto V': {
       meta: 'Open World · Story + Freeroam',
-      art: 'assets/img/game-gta5.webp',
+      art: 'assets/img/gta5banner.webp',
+      pos: '62% 18%',
     },
     'EA Sports FC 27 (FIFA 27)': {
       meta: '2P Couch Versus · Football',
-      art: 'assets/img/game-fc27.webp',
+      art: 'assets/img/fc27banner.jpg',
+      pos: '50% 16%',
     },
     'Mortal Kombat': {
       meta: '2P Local Versus · Fighting',
-      art: 'assets/img/game-mk.webp',
+      art: 'assets/img/mortalkombatbanner.jpg',
+      pos: '55% 32%',
     },
     'Astro Bot': {
       meta: '3D Platformer · DualSense Showcase',
-      art: 'assets/img/game-astro.webp',
+      art: 'assets/img/astrobotbanner.jpg',
+      pos: '62% 28%',
     },
   },
 
@@ -179,7 +184,7 @@ function renderEditionDetail() {
       const num = String(i + 1).padStart(2, '0');
       return `
       <li class="game-tab${info.featured ? ' game-tab--featured' : ''}">
-        ${info.art ? `<img class="game-tab__bg" src="${info.art}" alt="" loading="lazy" width="760" height="240" />` : ''}
+        ${info.art ? `<img class="game-tab__bg" src="${info.art}" alt="" loading="lazy" width="800" height="450" style="object-position:${info.pos || 'center'}" />` : ''}
         <span class="game-tab__num" aria-hidden="true">${num}</span>
         <span class="game-tab__info">
           <span class="game-tab__title">${g}</span>
