@@ -112,12 +112,13 @@ const CONFIG = {
 
   // Hero comic-panel carousel: images rotate through the 4 panels.
   heroPool: [
-    'assets/img/panel-auto.webp',
-    'assets/img/panel-delivery.webp',
-    'assets/img/panel-fishingnets.webp',
-    'assets/img/panel-backwaters.webp',
-    'assets/img/key-solo-800.webp',
-    'assets/img/key-party-800.webp',
+    'assets/hero/128610.jpeg',
+    'assets/hero/128601.jpeg',
+    'assets/hero/128617.jpeg',
+    'assets/hero/128606.jpeg',
+    'assets/hero/128603.jpeg',
+    'assets/hero/128604.jpeg',
+    'assets/hero/128605.jpeg',
   ],
   heroSwapMs: 3200,
 };
