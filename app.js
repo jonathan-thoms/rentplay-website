@@ -50,7 +50,7 @@ const CONFIG = {
       games: ['Grand Theft Auto VI', 'Grand Theft Auto V', 'EA Sports FC 27 (FIFA 27)', 'Mortal Kombat', 'Astro Bot'],
       shortGames: ['GTA VI', 'GTA V', 'EA FC 27 / FIFA 27', 'Mortal Kombat', 'Astro Bot'],
       art: 'assets/img/key-party-800.webp',
-      rates: { '1d': 1099, '3d': 2999, '1w': 4999 },
+      rates: { '1d': 999, '3d': 2699, '1w': 4499 },
     },
   ],
 
