@@ -40,7 +40,7 @@ const CONFIG = {
       games: ['Grand Theft Auto VI', 'Astro Bot'],
       shortGames: ['GTA VI', 'Astro Bot'],
       art: 'assets/img/key-solo-800.webp',
-      rates: { '1d': 899, '3d': 2399, '1w': 3999 },
+      rates: { '1d': 799, '3d': 2099, '1w': 3499 },
     },
     {
       id: 'pro',
@@ -50,7 +50,7 @@ const CONFIG = {
       games: ['Grand Theft Auto VI', 'Grand Theft Auto V', 'EA Sports FC 27 (FIFA 27)', 'Mortal Kombat', 'Astro Bot'],
       shortGames: ['GTA VI', 'GTA V', 'EA FC 27 / FIFA 27', 'Mortal Kombat', 'Astro Bot'],
       art: 'assets/img/key-party-800.webp',
-      rates: { '1d': 999, '3d': 2699, '1w': 4499 },
+      rates: { '1d': 899, '3d': 2399, '1w': 3999 },
     },
   ],
 

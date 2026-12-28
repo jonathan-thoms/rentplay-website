@@ -13,15 +13,15 @@ Mobile-first single-page booking web app for **RentPlay Kerala**, a PlayStation 
 1. **Console 1 — GTA VI Solo Edition (`standard`)**
    - **Included Games:** Grand Theft Auto VI, Astro Bot
    - **Rates (with 1 DualSense Controller):**
-     - `1 Day` (1 day): `₹899`
-     - `3 Days` (3 days): `₹2,399`
-     - `1 Week` (7 days): `₹3,999`
+     - `1 Day` (1 day): `₹799`
+     - `3 Days` (3 days): `₹2,099`
+     - `1 Week` (7 days): `₹3,499`
 2. **Console 2 — Ultimate Party Edition (`pro`)** *(Badge: "Most Popular")*
    - **Included Games:** Grand Theft Auto VI, Grand Theft Auto V, EA Sports FC 27 (FIFA 27), Mortal Kombat, Astro Bot
    - **Rates (with 1 DualSense Controller):**
-     - `1 Day` (1 day): `₹999`
-     - `3 Days` (3 days): `₹2,699`
-     - `1 Week` (7 days): `₹4,499`
+     - `1 Day` (1 day): `₹899`
+     - `3 Days` (3 days): `₹2,399`
+     - `1 Week` (7 days): `₹3,999`
 
 ## 3. Page Sections & Functional Requirements
 
